@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mia Gumban  Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<nav>
+    <div class="logo">Port<span>folio</span></div>
+    <ul>
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+    </ul>
+</nav>
+
+
+<header id="home">
+    <div class="text">
+        <h1>Hi, I’m Mia Gumban  <br> ICT-2A <span id="typing"></span></h1>
+        <p>Welcome to my portfolio</p>
+    </div>
+    <div class="cercle">
+        <img src="milos.jpg" alt="Profile Image">
+    </div>
+</header>
+
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I’m Mia gumban , a passionate coder and ICT-2A student. I enjoy creating web projects, learning new technologies, and continuously improving my skills.</p>
+</section>
+
+
+<section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects-container">
+
+        <div class="project-card">
+            <h3>Midterm Project</h3>
+            <div class="btn-group">
+                <a href="https://midtermprojectgumbanfe.netlify.app/" target="_blank" class="btn">Visit Live Site</a>
+                <a href="https://github.com/miafegumban-spec/MidtermProject.git" target="_blank" class="btn">View on GitHub</a>
+                <button class="btn" onclick="copyCloneCommand('gh repo clone miafegumban-spec/MidtermProject')">Clone Repo</button>
+            </div>
+        </div>
+
+        
+
+    </div>
+</section>
+
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <p>If you’d like to work together or just say hi, feel free to reach out!</p>
+    <div class="contact-links">
+        <a href="miafe.gumban@wvsu.edu.ph" class="btn">Email Me</a>
+        <a href="https://github.com/miafegumban-spec/MidtermProject.git" target="_blank" class="btn">GitHub</a>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Mia Gumban . All rights reserved.</p>
+</footer>
+
+
+<script>
+    
+    function copyCloneCommand(command) {
+        navigator.clipboard.writeText(command).then(() => {
+            alert('Clone command copied to clipboard:\n' + command);
+        }, (err) => {
+            alert('Failed to copy: ' + err);
+        });
+    }
+
+    
+    const words = ["CODER", "DEVELOPER", "DESIGNER"];
+    let i = 0;
+    let j = 0;
+    let currentWord = "";
+    let isDeleting = false;
+    const typingElement = document.getElementById("typing");
+
+    function type() {
+        if (i >= words.length) i = 0;
+        currentWord = words[i];
+
+        if (isDeleting) {
+            typingElement.textContent = currentWord.substring(0, j--);
+            if (j < 0) {
+                isDeleting = false;
+                i++;
+                setTimeout(type, 300);
+                return;
+            }
+        } else {
+            typingElement.textContent = currentWord.substring(0, j++);
+            if (j > currentWord.length) {
+                isDeleting = true;
+                setTimeout(type, 1000);
+                return;
+            }
+        }
+        setTimeout(type, isDeleting ? 100 : 200);
+    }
+    type();
+</script>
+
+</body>
+</html>
+midtermprojectgumbanfe.netlify.app
